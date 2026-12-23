@@ -162,7 +162,9 @@ function GovReportStatus({ data }: { data: FederationData }) {
               <span className="text-sm font-medium">{t.quarter} 2026 report</span>
               <span className="text-xs text-muted-foreground">Due {formatDate(t.reportDue)}</span>
             </div>
-            {t.reportStatus === 'Due' && role.permissions.submitReport ? (
+            {t.reportStatus === 'Due' && t.received === 0 ? (
+  <Badge tone="neutral">Awaiting tranche</Badge>
+  ) : t.reportStatus === 'Due' && role.permissions.submitReport ? (
               <Btn size="sm" variant="gold" onClick={() => submitReport(t.quarter)}>
                 <Send aria-hidden /> Submit
               </Btn>

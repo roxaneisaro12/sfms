@@ -55,11 +55,13 @@ export function GovernmentScreen() {
               <li key={t.quarter} className="flex flex-col gap-2 px-5 py-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold">{t.quarter} 2026</span>
-                  {t.reportStatus === 'Due' && role.permissions.submitReport ? (
-                    <Btn size="sm" variant="gold" onClick={() => submitReport(t.quarter)}>
-                      <Send aria-hidden /> Submit report
-                    </Btn>
-                  ) : (
+  {t.reportStatus === 'Due' && t.received === 0 ? (
+  <Badge tone="neutral">Awaiting tranche</Badge>
+  ) : t.reportStatus === 'Due' && role.permissions.submitReport ? (
+  <Btn size="sm" variant="gold" onClick={() => submitReport(t.quarter)}>
+  <Send aria-hidden /> Submit report
+  </Btn>
+  ) : (
                     <Badge tone={statusTone(t.reportStatus)}>{t.reportStatus}</Badge>
                   )}
                 </div>

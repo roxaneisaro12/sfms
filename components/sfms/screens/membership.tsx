@@ -114,9 +114,9 @@ export function MembershipScreen() {
                 return (
                   <tr key={m.id}>
                     <td className={td}>
-                      <div className="flex flex-col">
-                        <span className="font-medium">{m.club}</span>
-                        <span className="text-xs text-muted-foreground">
+  <div className="flex min-w-44 flex-col">
+  <span className="whitespace-nowrap font-medium">{m.club}</span>
+  <span className="whitespace-nowrap text-xs text-muted-foreground">
                           {m.division} · {m.id}
                         </span>
                       </div>

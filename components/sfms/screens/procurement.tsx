@@ -124,10 +124,12 @@ export function ProcurementScreen() {
                   <span className="text-sm font-medium">{recommended?.vendor ?? '—'}</span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs text-muted-foreground">Saving vs estimate</span>
-                  <span className={cn('font-mono text-sm tabular', recommended && recommended.amount <= selected.estimate ? 'text-success' : 'text-destructive')}>
-                    {recommended ? formatRWF(selected.estimate - recommended.amount) : '—'}
-                  </span>
+  <span className="text-xs text-muted-foreground">
+  {recommended && recommended.amount > selected.estimate ? 'Over estimate by' : 'Saving vs estimate'}
+  </span>
+  <span className={cn('font-mono text-sm tabular', recommended && recommended.amount <= selected.estimate ? 'text-success' : 'text-destructive')}>
+  {recommended ? formatRWF(Math.abs(selected.estimate - recommended.amount)) : '—'}
+  </span>
                 </div>
               </div>
 
